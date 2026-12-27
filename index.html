@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retro Attic — 8-bit Computer Museum</title>
+  <meta name="description" content="Boot a Commodore 64, Commodore 128, VIC-20, Commodore 16, Amstrad CPC 464 or ZX Spectrum in your browser. Installable and offline-ready.">
+  <meta name="theme-color" content="#0b100d">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="Retro Attic">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Retro Attic">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the collection</a>
+
+  <div class="app" id="app">
+    <aside class="rail" aria-label="Machine collection">
+      <a class="brand" href="#c64" aria-label="Retro Attic — Commodore 64">
+        <img class="brand-mark" src="icons/icon-192.png" width="46" height="46" alt="">
+        <span class="brand-text">
+          <span class="brand-name">RETRO ATTIC</span>
+          <span class="brand-sub">8-bit computer museum</span>
+        </span>
+      </a>
+
+      <div class="rail-head">
+        <span>THE COLLECTION</span>
+        <span class="rail-count">06</span>
+      </div>
+
+      <nav class="machine-list" id="machineList" aria-label="Choose a computer"></nav>
+
+      <div class="rail-foot">
+        <div class="offline-card" id="offlineCard" data-state="pending">
+          <span class="led" id="offlineLed" aria-hidden="true"></span>
+          <span class="offline-text">
+            <strong id="offlineTitle">Preparing offline…</strong>
+            <span id="offlineSub">Caching six open-source cores in this browser.</span>
+          </span>
+        </div>
+        <button class="install-btn" id="installBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
+          <span id="installLabel">INSTALL APP</span>
+        </button>
+        <p class="rail-copy">Six home computers, rescued from the attic and ready to boot in your browser. No sign-up. No uploads. No cables.</p>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="crumbs" aria-label="Breadcrumb">
+          <span class="crumb-dot" aria-hidden="true"></span>
+          <span class="crumb-long">ARCHIVE</span>
+          <span class="sep crumb-long">/</span>
+          <span class="crumb-long">HOME COMPUTERS</span>
+          <span class="sep crumb-long">/</span>
+          <span id="crumbYear">1982</span>
+        </div>
+        <div class="top-actions">
+          <span class="top-offline" id="topOffline"><span class="led" aria-hidden="true"></span><span id="topOfflineText">OFFLINE READY</span></span>
+          <button class="top-link" type="button" data-dialog="manualDialog">MANUAL</button>
+          <button class="top-link" type="button" data-dialog="aboutDialog">ABOUT</button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="hero" id="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <p class="kicker">
+              <span id="heroIndex">SYSTEM 01 / 06</span>
+              <span class="kicker-rule" aria-hidden="true"></span>
+              <span id="heroMakerYear">COMMODORE · 1982</span>
+            </p>
+            <h1 id="heroTitle">Commodore <em>64</em></h1>
+            <p class="lede" id="heroLede">The blue-screen icon of the home computer boom.</p>
+          </div>
+          <div class="hero-year" aria-hidden="true"><span id="heroYear">1982</span></div>
+        </section>
+
+        <div class="workbench">
+        <section class="console" id="console" aria-label="Emulator">
+          <div class="stage-shell" id="stageShell">
+            <div class="stage-top">
+              <span class="stage-tag"><span class="led stage-led" id="stageLed" aria-hidden="true"></span><span id="stageLabel">CRT DISPLAY</span></span>
+              <span class="stage-status" id="stageStatus">STANDBY</span>
+            </div>
+
+            <div class="screen-wrap" id="screenWrap">
+              <div class="screen" id="screen">
+                <div class="screen-state" id="screenState"></div>
+                <div class="crt-overlay" aria-hidden="true"></div>
+              </div>
+              <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+                <div class="drop-box">
+                  <span class="drop-plus" aria-hidden="true">+</span>
+                  <strong class="drop-title">DROP TO LOAD</strong>
+                  <span class="drop-sub" id="dropSub">C64 formats: PRG, D64, T64, TAP, CRT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-chin">
+              <span class="chin-plate">RETRO ATTIC <span class="chin-sep">/</span> <span id="chinModel">MODEL 01</span></span>
+              <span class="chin-core" id="chinCore">VICE x64sc</span>
+              <span class="chin-power"><span class="led" id="powerLed" aria-hidden="true"></span><span id="powerText">STANDBY</span></span>
+            </div>
+          </div>
+
+          <div class="deck" id="deck" role="toolbar" aria-label="Emulator controls">
+            <button type="button" class="deck-btn deck-danger" data-action="eject" title="Eject and return to standby" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h14l-7-8-7 8Z"/><path d="M5 19h14"/></svg>
+              <span>EJECT</span>
+            </button>
+            <button type="button" class="deck-btn" data-action="restart" title="Restart the current program" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+              <span>RESET</span>
+            </button>
+            <button type="button" class="deck-btn pause-btn" data-action="pause" title="Pause or resume" disabled>
+              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></svg>
+              <span id="pauseLabel">PAUSE</span>
+            </button>
+            <button type="button" class="deck-btn" data-action="save" title="Save a snapshot in this browser" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span>SAVE</span>
+            </button>
+            <button type="button" class="deck-btn" data-action="load" title="Load the last snapshot" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M5 21h14"/></svg>
+              <span>LOAD</span>
+            </button>
+            <button type="button" class="deck-btn" data-action="settings" title="Core settings, controls and shaders" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>
+              <span>SETUP</span>
+            </button>
+            <button type="button" class="deck-btn" data-action="pad" title="Show or hide the on-screen joystick pad" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.8" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg>
+              <span>PAD</span>
+            </button>
+            <button type="button" class="deck-btn" data-action="fullscreen" title="Fullscreen" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+              <span>FULL</span>
+            </button>
+          </div>
+          <p class="deck-hint" id="deckHint">Pick a machine, boot the demo, or drop a file on the screen.</p>
+        </section>
+
+        <section class="tech" aria-labelledby="techTitle">
+          <div class="tech-head">
+            <h2 id="techTitle">TECHNICAL FILE</h2>
+            <div class="chips" id="formatChips" aria-label="Supported file formats"></div>
+          </div>
+          <dl class="spec-grid" id="specGrid"></dl>
+          <p class="core-note" id="coreNote"></p>
+        </section>
+        </div>
+
+        <footer class="foot">
+          <span>RETRO ATTIC · SIX MACHINES, ONE BROWSER</span>
+          <button type="button" class="foot-link" data-dialog="aboutDialog">CREDITS &amp; LICENCES</button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="sheet" id="manualDialog" aria-labelledby="manualTitle">
+    <div class="sheet-card">
+      <header class="sheet-head">
+        <span class="sheet-kicker">FIELD MANUAL</span>
+        <button type="button" class="sheet-close" data-close-dialog aria-label="Close manual">×</button>
+      </header>
+      <h2 id="manualTitle">How to use the attic</h2>
+      <p class="sheet-lede">Pick a computer, wake the tube, then type, play or load your own software.</p>
+      <ol class="manual-list">
+        <li>
+          <span class="manual-no">01</span>
+          <div><h3>Boot the built-in demo</h3><p>Every machine comes with a small original BASIC program. Press <strong>BOOT DEMO</strong> and the app warms up the emulator and runs it.</p></div>
+        </li>
+        <li>
+          <span class="manual-no">02</span>
+          <div><h3>Load your own files</h3><p>Press <strong>LOAD YOUR OWN FILE</strong>, or drop a program, disk or tape image onto the screen. Files are read on this device only — nothing is uploaded.</p></div>
+        </li>
+        <li>
+          <span class="manual-no">03</span>
+          <div><h3>Type and play</h3><p>Click the screen to give it keyboard focus. Your typing goes straight to the computer, so you can write BASIC. For joystick games, use the <strong>PAD</strong> button or a connected gamepad. Open <strong>SETUP</strong> to adjust controls, core options or keyboard input. Turn keyboard input off to use Z/X/Enter as joystick keys.</p></div>
+        </li>
+        <li>
+          <span class="manual-no">04</span>
+          <div><h3>Keep your place</h3><p><strong>SAVE</strong> and <strong>LOAD</strong> store snapshots in this browser. <strong>RESET</strong> restarts the current program; <strong>EJECT</strong> stops the machine and returns to standby.</p></div>
+        </li>
+      </ol>
+      <div class="callout">
+        <strong>Amstrad CPC 464 note</strong>
+        <p>The CPC runs on the CroCoDS core, which uses CPC 6128-compatible firmware and runs CPC 464 disk software. Disk images open in CroCoDS’s own file picker: choose a file with <strong>PAD</strong> (drag the stick to move, click or tap A to run). The built-in demo disk runs itself.</p>
+      </div>
+      <div class="callout callout-quiet">
+        <strong>Joystick keys</strong>
+        <p>With keyboard input turned off in SETUP → Input Options: arrow keys move, Z is fire A, X is fire B, Enter is Start. When keyboard input is on, use PAD or a gamepad for joystick games.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="sheet-card">
+      <header class="sheet-head">
+        <span class="sheet-kicker">CREDITS &amp; LICENCES</span>
+        <button type="button" class="sheet-close" data-close-dialog aria-label="Close credits">×</button>
+      </header>
+      <h2 id="aboutTitle">Built in the attic</h2>
+      <p class="sheet-lede">Retro Attic is a static, offline-first web app. It has no accounts, no analytics and no backend: your files and save states never leave this browser.</p>
+      <div class="credit-block">
+        <h3>Emulation</h3>
+        <p><strong>EmulatorJS 4.2.3</strong> (GPL-3.0) provides the browser front end and libretro cores. The bundled cores are <strong>VICE</strong> (GPL-2.0) for the Commodore machines, <strong>Fuse</strong> (GPL-3.0) for the ZX Spectrum, and <strong>CroCoDS</strong> (MIT) for the Amstrad CPC. Core source and licences are available from the EmulatorJS and upstream projects.</p>
+      </div>
+      <div class="credit-block">
+        <h3>Typefaces</h3>
+        <p><strong>Instrument Serif</strong>, <strong>IBM Plex Mono</strong> and <strong>Silkscreen</strong> are bundled under the SIL Open Font License 1.1. Licence texts live in <code>fonts/</code>.</p>
+      </div>
+      <div class="credit-block">
+        <h3>Demo software</h3>
+        <p>The six built-in demos are original programs written for Retro Attic: tokenised Commodore BASIC, Sinclair BASIC, and Locomotive BASIC. No commercial ROMs, games or operating systems are included beyond the open-source emulator cores.</p>
+      </div>
+      <div class="credit-block">
+        <h3>Privacy &amp; offline use</h3>
+        <p>The service worker caches the app, fonts, demo files and emulator cores in this browser. After the first visit, every machine boots without a network connection. Clearing site data removes the cached app and save states.</p>
+      </div>
+      <p class="sheet-foot">Third-party notice: see <code>THIRD_PARTY_NOTICES.md</code> in the project folder.</p>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="installDialog" aria-labelledby="installTitle">
+    <div class="sheet-card">
+      <header class="sheet-head">
+        <span class="sheet-kicker">INSTALL</span>
+        <button type="button" class="sheet-close" data-close-dialog aria-label="Close install help">×</button>
+      </header>
+      <h2 id="installTitle">Keep the attic on your home screen</h2>
+      <p class="sheet-lede">Retro Attic installs like a native app, then runs offline. It needs HTTPS (or localhost) to install.</p>
+      <div class="install-grid">
+        <div class="install-item"><span class="install-os">CHROME / EDGE</span><h3>Desktop</h3><p>Click the install icon (a monitor with a down arrow) in the address bar, or use the browser menu and choose <strong>Install Retro Attic</strong>.</p></div>
+        <div class="install-item"><span class="install-os">ANDROID</span><h3>Chrome</h3><p>Open the browser menu and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>. If you see our INSTALL APP button, that works too.</p></div>
+        <div class="install-item"><span class="install-os">IPHONE / IPAD</span><h3>Safari</h3><p>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. The app opens full screen and keeps working offline.</p></div>
+        <div class="install-item"><span class="install-os">FIREFOX</span><h3>Desktop</h3><p>Use the address bar install icon when offered, or choose <strong>Install</strong> from the site menu. Otherwise, bookmark the page and keep it open.</p></div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Retro Attic needs JavaScript to boot its computers. Enable JavaScript and reload the page.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
